@@ -1,4 +1,4 @@
-<div class="card shadow-lg">
+<div *ngIf="property" class="card shadow-lg">
   <div class="img-wrapper">
     <img *ngIf="property.image" src="/assets/Images/{{property.image}}" class="card-img-top" alt="...">
     <img *ngIf="!property.image" src="/assets/Images/House_default_img.jpg" class="card-img-top" alt="...">
@@ -18,7 +18,7 @@
       <span *ngIf="!property.readyToMove">{{property.estPossessionOn | date}}</span> 
     </li>
     <li *ngIf="!hideIcons" class="list-group-item">
-      <a routerLink="/property-detail/{{property.id}}" class="card-link btn btn-primary" role="button"><i class="far fa-edit"></i></a>
+        <a [routerLink]="['/property-detail', property.id]" class="card-link btn btn-primary" role="button"><i class="far fa-edit"></i></a>
       <a href="#" class="card-link btn btn-primary" role="button"><i class="far fa-address-book"></i></a>
     </li>
   </ul>

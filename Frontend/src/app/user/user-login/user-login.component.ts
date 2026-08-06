@@ -1,9 +1,9 @@
 import { Router } from '@angular/router';
 import { FormGroup, NgForm } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
-import { AuthServiceService } from 'src/app/services/auth-service.service';
-import { AlertyfyService } from 'src/app/services/alertyfy.service';
-import { UserLogin } from 'src/app/model/user';
+import { UserLogin } from '../../model/user';
+import { AuthServiceService } from '../../services/auth-service.service';
+import { AlertyfyService } from '../../services/alertyfy.service';
 
 @Component({
   selector: 'app-user-login',
@@ -14,22 +14,22 @@ export class UserLoginComponent implements OnInit {
 
   constructor(
     private authService: AuthServiceService,
-    private alertyfy : AlertyfyService,
-    private router : Router
+    private alertyfy: AlertyfyService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
   }
 
 
-  onLogin(loginForm: NgForm){
+  onLogin(loginForm: NgForm) {
     console.log(loginForm.value);
     this.authService.authUser(loginForm.value).subscribe(
-      (responce: UserLogin)=>{
-        const user=responce;
+      (responce: UserLogin) => {
+        const user = responce;
         if (user) {
           console.log(user);
-          localStorage.setItem('token', user.token);          
+          localStorage.setItem('token', user.token);
           localStorage.setItem('userName', user.userName);
           this.router.navigate(['/']);
           this.alertyfy.success('Login Successful!!!');

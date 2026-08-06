@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { UserRegister } from 'src/app/model/user';
-import { AlertyfyService } from 'src/app/services/alertyfy.service';
-import { AuthServiceService } from 'src/app/services/auth-service.service';
+import { UserRegister } from '../../model/user';
+import { AuthServiceService } from '../../services/auth-service.service';
+import { AlertyfyService } from '../../services/alertyfy.service';
 
 @Component({
   selector: 'app-user-register',
@@ -13,9 +13,9 @@ export class UserRegisterComponent implements OnInit {
 
   registrationForm!: UntypedFormGroup;
 
-  user!:UserRegister;
+  user!: UserRegister;
 
-  userSubmitted!:boolean;
+  userSubmitted!: boolean;
 
   constructor(
     private fb: UntypedFormBuilder,
@@ -27,60 +27,59 @@ export class UserRegisterComponent implements OnInit {
     this.createRegisterationForm();
   }
 
-  createRegisterationForm(){ 
-    this.registrationForm= this.fb.group({
+  createRegisterationForm() {
+    this.registrationForm = this.fb.group({
       userName: [null, Validators.required],
       email: [null, [Validators.required, Validators.email]],
       password: [null, [Validators.required, Validators.minLength(5)]],
       confirmPassword: [null, Validators.required],
       mobile: [null],
-    },{Validators: this.passwordMatchingValidator})
+    }, { Validators: this.passwordMatchingValidator })
   }
 
-  get userName(){
+  get userName() {
     return this.registrationForm.get('userName') as UntypedFormControl;
   }
-  get mobile(){
+  get mobile() {
     return this.registrationForm.get('mobile') as UntypedFormControl;
   }
-  get email(){
+  get email() {
     return this.registrationForm.get('email') as UntypedFormControl;
   }
-  get password(){
+  get password() {
     return this.registrationForm.get('password') as UntypedFormControl;
   }
-  get confirmPassword(){
+  get confirmPassword() {
     return this.registrationForm.get('confirmPassword') as UntypedFormControl;
   }
 
-  passwordMatchingValidator(fg: UntypedFormGroup): Validators{
-    return fg.get('password')!.value === fg.get('confirmPassword')!.value ? 'null': {notmatched: true};
-    }
-    onSubmit(){
-      console.log(this.registrationForm.value);
-      this.userSubmitted=true;
-      if (this.registrationForm.valid) {        
-        this.authService.registerUser(this.userData()).subscribe(()=>
-        {
-          this.onReset();
-          this.alertyfy.success("Register successfully");
-        });
-      }
-    }
-
-    onReset(){
-      this.userSubmitted=false;
-      this.registrationForm.reset();
-    }
-
-    userData():UserRegister{
-      return this.user={
-        userName:this.userName.value,
-        email:this.email.value,
-        mobile:this.mobile.value,
-        password:this.password.value,
-        confirmPassword:this.confirmPassword.value
-      }
+  passwordMatchingValidator(fg: UntypedFormGroup): Validators {
+    return fg.get('password')!.value === fg.get('confirmPassword')!.value ? 'null' : { notmatched: true };
+  }
+  onSubmit() {
+    console.log(this.registrationForm.value);
+    this.userSubmitted = true;
+    if (this.registrationForm.valid) {
+      this.authService.registerUser(this.userData()).subscribe(() => {
+        this.onReset();
+        this.alertyfy.success("Register successfully");
+      });
     }
   }
+
+  onReset() {
+    this.userSubmitted = false;
+    this.registrationForm.reset();
+  }
+
+  userData(): UserRegister {
+    return this.user = {
+      userName: this.userName.value,
+      email: this.email.value,
+      mobile: this.mobile.value,
+      password: this.password.value,
+      confirmPassword: this.confirmPassword.value
+    }
+  }
+}
 

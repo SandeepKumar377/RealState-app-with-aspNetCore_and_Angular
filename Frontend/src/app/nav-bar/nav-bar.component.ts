@@ -1,5 +1,5 @@
-import { AlertyfyService } from 'src/app/services/alertyfy.service';
 import { Component, OnInit } from '@angular/core';
+import { AlertyfyService } from '../services/alertyfy.service';
 
 @Component({
   selector: 'app-nav-bar',
@@ -8,17 +8,17 @@ import { Component, OnInit } from '@angular/core';
 })
 export class NavBarComponent implements OnInit {
 
-  loggedInUser!:string;
+  loggedInUser!: string;
   constructor(private alertyfy: AlertyfyService) { }
 
   ngOnInit() {
   }
 
-  loggedIn(){
+  loggedIn() {
     this.loggedInUser = localStorage.getItem('userName')!;
     return this.loggedInUser;
   }
-  onLogout(){
+  onLogout() {
     localStorage.removeItem('token');
     localStorage.removeItem('userName');
     this.alertyfy.success("Logout successful!");

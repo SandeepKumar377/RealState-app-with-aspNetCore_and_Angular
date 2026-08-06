@@ -1,8 +1,8 @@
 import { Property } from './../../model/property';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { HousingService } from 'src/app/services/housing.service';
 import { NgxGalleryAnimation, NgxGalleryImage, NgxGalleryOptions } from '@kolkov/ngx-gallery';
+import { HousingService } from '../../services/housing.service';
 
 @Component({
   selector: 'app-property-detail',
@@ -11,28 +11,28 @@ import { NgxGalleryAnimation, NgxGalleryImage, NgxGalleryOptions } from '@kolkov
 })
 export class PropertyDetailComponent implements OnInit {
 
-  public propertyId!:number;
+  public propertyId!: number;
   property = new Property();
   galleryOptions!: NgxGalleryOptions[];
   galleryImages!: NgxGalleryImage[];
 
   constructor(
-      private route:ActivatedRoute,
-      private router: Router,
-      private housingService: HousingService
-    ) { }
+    private route: ActivatedRoute,
+    private router: Router,
+    private housingService: HousingService
+  ) { }
 
 
 
   ngOnInit(): void {
-    this.propertyId= +this.route.snapshot.params['id'];
+    this.propertyId = +this.route.snapshot.params['id'];
 
-    this.route.data.subscribe((data)=>{
-        this.property=data['prp'];
-      }
+    this.route.data.subscribe((data) => {
+      this.property = data['prp'];
+    }
     );
 
-    this.property.age=this.housingService.getPropertyAge(this.property.estPossessionOn!);
+    this.property.age = this.housingService.getPropertyAge(this.property.estPossessionOn!);
 
     this.galleryOptions = [
       {
