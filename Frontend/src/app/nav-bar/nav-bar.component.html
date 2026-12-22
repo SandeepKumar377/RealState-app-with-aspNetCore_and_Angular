@@ -18,20 +18,26 @@
       </ul>
       <div>
         <ul class="nav navbar-nav">
-          <li *ngIf="!loggedIn()" class="nav-item"><a class="nav-link" routerLink="register" routerLinkActive="active">Register</a></li>
-          <li *ngIf="!loggedIn()" class="nav-item"><a class="nav-link" routerLink="login" routerLinkActive="active">Login</a></li>
+          @if (!loggedIn()) {
+            <li class="nav-item"><a class="nav-link" routerLink="register" routerLinkActive="active">Register</a></li>
+          }
+          @if (!loggedIn()) {
+            <li class="nav-item"><a class="nav-link" routerLink="login" routerLinkActive="active">Login</a></li>
+          }
           <!-- <li *ngIf="loggedIn()" class="nav-item"><a class="nav-link" (click)="onLogout()" >Logout</a></li> -->
-          <div *ngIf="loggedIn()" dropdown class="dropdown" style="margin-right: 20px">
-            <a href="#" dropdownToggle (click)="false" class="dropdown-toggle text-light">
-             Hi {{loggedInUser}}
-            </a>
-            <div *dropdownMenu class="dropdown-menu">
+          @if (loggedIn()) {
+            <div dropdown class="dropdown" style="margin-right: 20px">
+              <a href="#" dropdownToggle (click)="false" class="dropdown-toggle text-light">
+                Hi {{loggedInUser}}
+              </a>
+              <div *dropdownMenu class="dropdown-menu">
                 <a href="#" class="dropdown-item">View Dashboard</a>
                 <a href="#" class="dropdown-item">Profile</a>
                 <a href="#" class="dropdown-item">Change Password</a>
                 <a (click)="onLogout()" class="dropdown-item"  >Logout</a>
+              </div>
             </div>
-          </div>
+          }
         </ul>
       </div>
     </div>

@@ -2,13 +2,17 @@
   <div class="col-lg-4 p-0">
     <div class="card">
       <div class="card-img-wrapper">
-        <img *ngIf="property.image" src="/assets/Images/{{property.image}}.jpg" class="card-img-top">
-        <img *ngIf="!property.image" src="/assets/Images/House_default_img.jpg" class="card-img-top">
+        @if (property.image) {
+          <img src="/assets/Images/{{property.image}}.jpg" class="card-img-top">
+        }
+        @if (!property.image) {
+          <img src="/assets/Images/House_default_img.jpg" class="card-img-top">
+        }
       </div>
       <div class="card-body">
         <h1 class="card-title">{{property.name}}</h1>
         <div>
-          <strong>{{property.bhk}} BHK {{property.propertyType}} @ ${{property.price}}</strong>
+          <strong>{{property.bhk}} BHK {{property.propertyType}} &#64; ${{property.price}}</strong>
         </div>
         <div>
           <strong>in {{property.cityName}}</strong>
@@ -25,12 +29,16 @@
         </div>
         <div>
           <strong>Available for: </strong>
-          <span *ngIf="property.sellRent == 1">Purchase</span>
-          <span *ngIf="property.sellRent == 2">Rent</span>
+          @if (property.sellRent == 1) {
+            <span>Purchase</span>
+          }
+          @if (property.sellRent == 2) {
+            <span>Rent</span>
+          }
         </div>
       </div>
       <div class="card-footer">
-        <div class="btn-group d-flex"> 
+        <div class="btn-group d-flex">
           <button class="btn btn-primary">Like</button>
           <button class="btn btn-success">Message</button>
         </div>
@@ -59,7 +67,7 @@
               <div class="heading">
                 <strong>Possession</strong>
                 <p>{{property.estPossessionOn | date}}</p>
-              </div>              
+              </div>
             </div>
             <div class="col-lg-6">
               <div class="heading">
@@ -68,8 +76,12 @@
               </div>
               <div class="heading">
                 <strong>Gated Community</strong>
-                <p *ngIf="property.gated == true">Yes</p>
-                <p *ngIf="property.gated == false">No</p>
+                @if (property.gated == true) {
+                  <p>Yes</p>
+                }
+                @if (property.gated == false) {
+                  <p>No</p>
+                }
               </div>
               <div class="heading">
                 <strong>Security Deposit</strong>
@@ -78,16 +90,16 @@
               <div class="heading">
                 <strong>Maintenance</strong>
                 <p>{{property.maintenance}}</p>
-              </div>                        
+              </div>
             </div>
             <div class="col-lg-12">
               <div class="heading">
                 <strong>About Property</strong>
                 <p>{{property.description}}</p>
-              </div> 
-             </div>   
+              </div>
+            </div>
           </div>
-        </tab> 
+        </tab>
         <tab heading="Address">
           <div class="col-lg-12">
             <h1>Address</h1>
@@ -99,11 +111,26 @@
           </div>
         </tab>
         <tab heading="Photos">
-          <ngx-gallery [options]="galleryOptions" [images]="galleryImages" class="ngx-gallery"></ngx-gallery>
+          <div class="property-gallery">
+            <img class="property-gallery__main" [src]="selectedGalleryImage" alt="Property interior">
+            <div class="property-gallery__thumbnails">
+              @for (image of galleryImages; track image; let index = $index) {
+                <button
+                  type="button"
+                  class="property-gallery__thumbnail"
+                  [class.active]="image === selectedGalleryImage"
+                  [attr.aria-label]="'Show property photo ' + (index + 1)"
+                  [attr.aria-pressed]="image === selectedGalleryImage"
+                  (click)="selectGalleryImage(image)">
+                  <img [src]="image" [alt]="'Property photo ' + (index + 1)">
+                </button>
+              }
+            </div>
+          </div>
         </tab>
         <tab heading="Contact">
           <h1>Contact Details</h1>
-            <p>This should be restricted area and only registered user should be able to see seller contact details </p>
+          <p>This should be restricted area and only registered user should be able to see seller contact details </p>
         </tab>
       </tabset>
     </div>

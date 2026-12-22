@@ -1,14 +1,16 @@
 import { Router } from '@angular/router';
 import { FormGroup, NgForm } from '@angular/forms';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UserLogin } from '../../model/user';
 import { AuthServiceService } from '../../services/auth-service.service';
 import { AlertyfyService } from '../../services/alertyfy.service';
 
 @Component({
-  selector: 'app-user-login',
-  templateUrl: './user-login.component.html',
-  styleUrls: ['./user-login.component.css']
+    selector: 'app-user-login',
+    templateUrl: './user-login.component.html',
+    styleUrls: ['./user-login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class UserLoginComponent implements OnInit {
 

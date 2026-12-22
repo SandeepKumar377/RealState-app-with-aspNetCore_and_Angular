@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { IPropertyBase } from '../../model/iPropertyBase';
 import { HousingService } from '../../services/housing.service';
 
 @Component({
-  selector: 'app-property-list',
-  templateUrl: './property-list.component.html',
-  styleUrls: ['./property-list.component.css']
+    selector: 'app-property-list',
+    templateUrl: './property-list.component.html',
+    styleUrls: ['./property-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PropertyListComponent implements OnInit {
 

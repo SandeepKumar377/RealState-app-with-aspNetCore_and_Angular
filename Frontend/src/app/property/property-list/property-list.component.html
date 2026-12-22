@@ -8,16 +8,22 @@
       <option value="">Sort by</option>
       <option value="City">City</option>
       <option value="Price">Price</option>
-    </select>     
+    </select>
     <button type="button" class="btn btn-secondary" (click)="onSortDirection()">
-      <i *ngIf="SortDirection==='asc'" class="fas fa-sort-alpha-down"></i>
-      <i *ngIf="SortDirection==='desc'" class="fas fa-sort-alpha-up"></i>
+      @if (SortDirection==='asc') {
+        <i class="fas fa-sort-alpha-down"></i>
+      }
+      @if (SortDirection==='desc') {
+        <i class="fas fa-sort-alpha-up"></i>
+      }
     </button>
   </div>
 </div>
 
 <div class="row">
-  <div class="col-lg-4 mb-4" *ngFor="let property of properties | filter:SearchCity:'City'| sort:[SortByParam,SortDirection]">
-    <app-property-card [property]="property"></app-property-card>
-  </div> 
+  @for (property of properties | filter:SearchCity:'City'| sort:[SortByParam,SortDirection]; track property) {
+    <div class="col-lg-4 mb-4">
+      <app-property-card [property]="property"></app-property-card>
+    </div>
+  }
 </div>

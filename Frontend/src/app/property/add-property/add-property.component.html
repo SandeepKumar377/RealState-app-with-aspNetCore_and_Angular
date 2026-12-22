@@ -2,10 +2,10 @@
   <div class="col-lg-8 shadow-lg p-0">
     <div class="card">
       <div class="card-header">
-          <h2>Add new property</h2>
+        <h2>Add new property</h2>
       </div>
       <div class="card-body">
-        <form (ngSubmit)="onSubmit()" [formGroup]="addPropertyForm">  
+        <form (ngSubmit)="onSubmit()" [formGroup]="addPropertyForm">
           <div class="tab-panel">
             <tabset class="member-tabset" #formTabs>
               <tab heading="Basic Info" formGroupName="BasicInfo">
@@ -14,193 +14,229 @@
                   <div class="btn-group" btnRadioGroup formControlName="SellRent">
                     <label class="btn btn-outline-primary" btnRadio="1" tabindex="0" role="button" name="SellRent">Sell</label>
                     <label class="btn btn-outline-primary" btnRadio="2" tabindex="0" role="button" name="SellRent">Rent</label>
-                  </div>                 
-                </div>           
-                <div class="form-group mb-3">
-                  <p>BHK</p>
-                  <div class="btn-group" btnRadioGroup [(ngModel)]="propertyView.bhk" formControlName="BHK">
-                    <label *ngFor="let bhk of bhkType" class="btn btn-outline-primary" 
-                    [btnRadio]="bhk" tabindex="0" role="button" name="BHK">{{bhk}}</label>
-                  </div>
-                  <div>
-                    <span class="error-msg" *ngIf="BHK.value===0 && (nextClicked || BHK.touched)">Please select BHK!</span>
-                  </div>
-                </div>           
-                <div class="form-group mb-3">
-                  <p>Property Type</p>
-                  <div class="btn-group" btnRadioGroup formControlName="PType">
-                    <label *ngFor="let proptyp of propertyTypes" class="btn btn-outline-primary"
-                     btnRadio="{{proptyp.id}}" tabindex="0" role="button" 
-                     (click)="propertyView.propertyType=proptyp.name"
-                    name="SellRent">{{proptyp.name}}</label>
-                  </div>
-                  <div>
-                    <span class="error-msg" *ngIf="PType.invalid && (nextClicked || PType.touched)">Please select Property type!</span>
-                  </div>
-                </div>           
-                <div class="form-group mb-3">
-                  <p>Furnishing Type</p>
-                  <div class="btn-group" btnRadioGroup formControlName="FType">
-                    <label *ngFor="let ftype of furnishTypes" class="btn btn-outline-primary" 
-                    btnRadio="{{ftype.id}}" tabindex="0" (click)="propertyView.furnishingType=ftype.name"
-                    role="button" name="SellRent">
-                    {{ftype.name}}
-                  </label>
-                  </div>
-                  <div>
-                    <span class="error-msg" *ngIf="FType.invalid && (nextClicked || FType.touched)">Please select Furnishing type!</span>
-                  </div>
-                </div>           
-                <div class="form-group mb-3">
-                  <label for="" class="form-label">In Building/Society/Project</label>
-                  <input type="text" class="form-control" formControlName="Name" minlength="4"
-                  #propName (keyup)="propertyView.name=propName.value" placeholder="">
-                  <div>
-                    <span class="error-msg" *ngIf="Name.invalid && (nextClicked || Name.touched)">Please enter name!</span>
                   </div>
                 </div>
                 <div class="form-group mb-3">
-                  <label class="form-label" >City</label>
-                  <select class="form-control" #City (change)="propertyView.cityName=City.options[City.options.selectedIndex].text"
-                   formControlName="City">
-                    <option value="">Please select city...</option>
-                    <option *ngFor="let city of cityList" value={{city.id}}>{{city.name}}</option>
-                  </select>
-                  <!-- <div>
+                  <p>BHK</p>
+                  <div class="btn-group" btnRadioGroup [(ngModel)]="propertyView.bhk" formControlName="BHK">
+                    @for (bhk of bhkType; track bhk) {
+                      <label class="btn btn-outline-primary"
+                      [btnRadio]="bhk" tabindex="0" role="button" name="BHK">{{bhk}}</label>
+                    }
+                  </div>
+                  <div>
+                    @if (BHK.value===0 && (nextClicked || BHK.touched)) {
+                      <span class="error-msg">Please select BHK!</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-group mb-3">
+                  <p>Property Type</p>
+                  <div class="btn-group" btnRadioGroup formControlName="PType">
+                    @for (proptyp of propertyTypes; track proptyp) {
+                      <label class="btn btn-outline-primary"
+                        btnRadio="{{proptyp.id}}" tabindex="0" role="button"
+                        (click)="propertyView.propertyType=proptyp.name"
+                      name="SellRent">{{proptyp.name}}</label>
+                    }
+                  </div>
+                  <div>
+                    @if (PType.invalid && (nextClicked || PType.touched)) {
+                      <span class="error-msg">Please select Property type!</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-group mb-3">
+                  <p>Furnishing Type</p>
+                  <div class="btn-group" btnRadioGroup formControlName="FType">
+                    @for (ftype of furnishTypes; track ftype) {
+                      <label class="btn btn-outline-primary"
+                        btnRadio="{{ftype.id}}" tabindex="0" (click)="propertyView.furnishingType=ftype.name"
+                        role="button" name="SellRent">
+                        {{ftype.name}}
+                      </label>
+                    }
+                  </div>
+                  <div>
+                    @if (FType.invalid && (nextClicked || FType.touched)) {
+                      <span class="error-msg">Please select Furnishing type!</span>
+                    }
+                  </div>
+                </div>
+                <div class="form-group mb-3">
+                  <label for="" class="form-label">In Building/Society/Project</label>
+                  <input type="text" class="form-control" formControlName="Name" minlength="4"
+                    #propName (keyup)="propertyView.name=propName.value" placeholder="">
+                    <div>
+                      @if (Name.invalid && (nextClicked || Name.touched)) {
+                        <span class="error-msg">Please enter name!</span>
+                      }
+                    </div>
+                  </div>
+                  <div class="form-group mb-3">
+                    <label class="form-label" >City</label>
+                    <select class="form-control" #City (change)="propertyView.cityName=City.options[City.options.selectedIndex].text"
+                      formControlName="City">
+                      <option value="">Please select city...</option>
+                      @for (city of cityList; track city) {
+                        <option value={{city.id}}>{{city.name}}</option>
+                      }
+                    </select>
+                    <!-- <div>
                     <span class="error-msg" *ngIf="city.invalid && (nextClicked || city.touched)">Please enter city!</span>
                   </div> -->
                 </div>
                 <div class="form-group mb-3">
                   <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(1, BasicInfo.valid)">Next</button>
-                </div>             
+                </div>
               </tab>
-  
+
               <tab heading="Pricing and Area" formGroupName="PriceInfo">
                 <div class="form-group mb-3">
-                  <label class="form-label" *ngIf="SellRent.value==1">Price (in USD)</label>
-                  <label class="form-label" *ngIf="SellRent.value==2">Rent (in USD)</label>
+                  @if (SellRent.value==1) {
+                    <label class="form-label">Price (in USD)</label>
+                  }
+                  @if (SellRent.value==2) {
+                    <label class="form-label">Rent (in USD)</label>
+                  }
                   <input type="text" class="form-control" formControlName="Price" [(ngModel)]="propertyView.price">
-                  <span class="error-msg" *ngIf="Price.invalid && (nextClicked || Price.touched)">
-                    Please select <span *ngIf="SellRent.value==1;else ShowRent">price</span>
-                    <ng-template #ShowRent>rent</ng-template>
+                  @if (Price.invalid && (nextClicked || Price.touched)) {
+                    <span class="error-msg">
+                      Please select @if (SellRent.value==1) {
+                      <span>price</span>
+                    } @else {
+                      rent
+                    }
                   </span>
-                </div>
-                <div class="form-group mb-3"  *ngIf="SellRent.value==2">
+                }
+              </div>
+              @if (SellRent.value==2) {
+                <div class="form-group mb-3" >
                   <label class="form-label">Security (in USD)</label>
                   <input type="text" class="form-control"  formControlName="Security">
                 </div>
-                <div class="form-group mb-3" *ngIf="SellRent.value==2">
+              }
+              @if (SellRent.value==2) {
+                <div class="form-group mb-3">
                   <label class="form-label">Maintenance (in USD)</label>
                   <input type="text" class="form-control"  formControlName="Maintenance">
                 </div>
-                <div class="form-group mb-3">
-                  <label class="form-label">Built Area (in sqr feet)</label>
-                  <input type="text" class="form-control" [(ngModel)]="propertyView.builtArea" formControlName="BuiltArea">
-                  <div>
-                    <span class="error-msg" *ngIf="BuiltArea.invalid && (nextClicked || BuiltArea.touched)">Please enter Built area!</span>
-                  </div>
+              }
+              <div class="form-group mb-3">
+                <label class="form-label">Built Area (in sqr feet)</label>
+                <input type="text" class="form-control" [(ngModel)]="propertyView.builtArea" formControlName="BuiltArea">
+                <div>
+                  @if (BuiltArea.invalid && (nextClicked || BuiltArea.touched)) {
+                    <span class="error-msg">Please enter Built area!</span>
+                  }
                 </div>
-                <div class="form-group mb-3">
-                  <label class="form-label">Carpet Area (in sqr feet)</label>
-                  <input type="text" class="form-control" formControlName="CarpetArea">
-                </div>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(2, BasicInfo.valid)">Next</button>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(0, BasicInfo.valid)">Back</button>
-              </tab>  
-  
-              <tab heading="Address" formGroupName="AddressInfo">
-                <div class="form-group mb-3">
-                  <label class="form-label">Floor</label>
-                  <input type="text" class="form-control" formControlName="FloorNo" placeholder="Enter floor">
-                </div>
-                <div class="form-group mb-3">
-                  <label class="form-label">Total Floor</label>
-                  <input type="text" class="form-control" formControlName="TotalFloor" placeholder="Enter total floor">
-                </div>
-                <div class="form-group mb-3">
-                  <label class="form-label">Address</label>
-                  <input type="text" class="form-control" formControlName="Address" placeholder="Enter address">
-                </div>
-                <div class="form-group mb-3">
-                  <label class="form-label">Landmark</label>
-                  <input type="text" class="form-control" formControlName="LandMark" placeholder="Enter landmark">
-                </div>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(3, BasicInfo.valid)">Next</button>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(1, BasicInfo.valid)">Back</button>
-              </tab>  
-  
-              <tab heading="Other Details" formGroupName="OtherInfo">
-                <div class="form-group mb-3">
-                  <p>Ready to move</p>
-                  <div class="btn-group" btnRadioGroup formControlName="RTM">
-                    <label class="btn btn-outline-primary" btnRadio="Yes" tabindex="0" role="button"
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Carpet Area (in sqr feet)</label>
+                <input type="text" class="form-control" formControlName="CarpetArea">
+              </div>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(2, BasicInfo.valid)">Next</button>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(0, BasicInfo.valid)">Back</button>
+            </tab>
+
+            <tab heading="Address" formGroupName="AddressInfo">
+              <div class="form-group mb-3">
+                <label class="form-label">Floor</label>
+                <input type="text" class="form-control" formControlName="FloorNo" placeholder="Enter floor">
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Total Floor</label>
+                <input type="text" class="form-control" formControlName="TotalFloor" placeholder="Enter total floor">
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control" formControlName="Address" placeholder="Enter address">
+              </div>
+              <div class="form-group mb-3">
+                <label class="form-label">Landmark</label>
+                <input type="text" class="form-control" formControlName="LandMark" placeholder="Enter landmark">
+              </div>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(3, BasicInfo.valid)">Next</button>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(1, BasicInfo.valid)">Back</button>
+            </tab>
+
+            <tab heading="Other Details" formGroupName="OtherInfo">
+              <div class="form-group mb-3">
+                <p>Ready to move</p>
+                <div class="btn-group" btnRadioGroup formControlName="RTM">
+                  <label class="btn btn-outline-primary" btnRadio="Yes" tabindex="0" role="button"
                     (click)="propertyView.readyToMove=1" name="RTM">
                     Yes
                   </label>
-                    <label class="btn btn-outline-primary" btnRadio="No" tabindex="0" role="button"
+                  <label class="btn btn-outline-primary" btnRadio="No" tabindex="0" role="button"
                     (click)="propertyView.readyToMove=0" name="RTM">
                     No
                   </label>
-                  </div>
                 </div>
-                <div class="form-group mb-3">
-                  <label class="form-label" *ngIf="propertyView.readyToMove">Establishment Date</label>
-                  <label class="form-label" *ngIf="!propertyView.readyToMove">Possession Date</label>
-                  <!-- #PossessiOn (bsValueChange)="propertyView.estPossessionOn=PossessiOn.value" -->
-                  <input type="text" class="form-control" formControlName="Possession" 
+              </div>
+              <div class="form-group mb-3">
+                @if (propertyView.readyToMove) {
+                  <label class="form-label">Establishment Date</label>
+                }
+                @if (!propertyView.readyToMove) {
+                  <label class="form-label">Possession Date</label>
+                }
+                <!-- #PossessiOn (bsValueChange)="propertyView.estPossessionOn=PossessiOn.value" -->
+                <input type="text" class="form-control" formControlName="Possession"
                   bsDatepicker [bsConfig]="{containerClass:'theme-dark-blue', 
                   dateInputFormat:'MMM DD, YYYY'}" [(ngModel)]="propertyView.estPossessionOn" placeholder="Select Date">
                 </div>
-                
+
                 <div class="form-group mb-3">
                   <p>Gated Community</p>
                   <div class="btn-group" btnRadioGroup formControlName="Gated">
                     <label class="btn btn-outline-primary" btnRadio="Yes" tabindex="0" role="button" name="Gated">Yes</label>
                     <label class="btn btn-outline-primary" btnRadio="No" tabindex="0" role="button" name="Gated">No</label>
                   </div>
-                </div> 
+                </div>
                 <div class="form-group mb-3">
                   <p>Main Entrance</p>
                   <div class="btn-group" btnRadioGroup formControlName="MainEntrance">
-                    <label *ngFor="let mainE of mainEntrance" class="btn btn-outline-primary"
-                     [btnRadio]="mainE" tabindex="0" role="button" 
-                    name="MainEntrance">{{mainE}}</label>
+                    @for (mainE of mainEntrance; track mainE) {
+                      <label class="btn btn-outline-primary"
+                        [btnRadio]="mainE" tabindex="0" role="button"
+                      name="MainEntrance">{{mainE}}</label>
+                    }
                   </div>
-                </div> 
+                </div>
                 <!-- <div class="form-group mb-3">
-                  <label class="form-label">Main Entrance</label>mainEntrance
-                  <input type="text" class="form-control" formControlName="MainEntrance" placeholder="">
-                </div> -->
-                <div class="form-group mb-3">
-                  <label class="form-label">Description</label>
-                  <textarea type="text" class="form-control" formControlName="Description" ></textarea>
-                </div>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(4, BasicInfo.valid)">Next</button>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(2, BasicInfo.valid)">Back</button>
-              </tab>  
-  
-              <tab heading="Upload Images">
-                <div class="form-group mb-3">
-                  <label class="form-label m-2"></label>
-                  <input type="file" class="m-2" >
-                </div>
-                <button type="submit" class="btn btn-primary m-3 btn-block">Submit</button>
-                <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(3, BasicInfo.valid)">Back</button>
-              </tab>
-            </tabset>
-          </div>         
-        </form>
-      </div>
-    </div>
-  </div>
-  
-  <div class="col-lg-4 ">
-    <div class="card-header">
-      <h2>Property View</h2>
-    </div>
-    <div>
-        <app-property-card [property]="propertyView" [hideIcons]="true"></app-property-card>
+                <label class="form-label">Main Entrance</label>mainEntrance
+                <input type="text" class="form-control" formControlName="MainEntrance" placeholder="">
+              </div> -->
+              <div class="form-group mb-3">
+                <label class="form-label">Description</label>
+                <textarea type="text" class="form-control" formControlName="Description" ></textarea>
+              </div>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(4, BasicInfo.valid)">Next</button>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(2, BasicInfo.valid)">Back</button>
+            </tab>
+
+            <tab heading="Upload Images">
+              <div class="form-group mb-3">
+                <label class="form-label m-2"></label>
+                <input type="file" class="m-2" >
+              </div>
+              <button type="submit" class="btn btn-primary m-3 btn-block">Submit</button>
+              <button type="button" class="btn btn-primary m-3 btn-block" (click)="selectTab(3, BasicInfo.valid)">Back</button>
+            </tab>
+          </tabset>
+        </div>
+      </form>
     </div>
   </div>
 </div>
- 
+
+<div class="col-lg-4 ">
+  <div class="card-header">
+    <h2>Property View</h2>
+  </div>
+  <div>
+    <app-property-card [property]="propertyView" [hideIcons]="true"></app-property-card>
+  </div>
+</div>
+</div>

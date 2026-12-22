@@ -1,7 +1,7 @@
 import { PropertyDetailResolverService } from './property/property-detail/property-detail-resolver.service';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http'
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http'
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
@@ -20,48 +20,40 @@ import { UserLoginComponent } from './user/user-login/user-login.component';
 import { UserRegisterComponent } from './user/user-register/user-register.component';
 import { AlertyfyService } from './services/alertyfy.service';
 import { AuthServiceService } from './services/auth-service.service';
-import { NgxGalleryModule } from '@kolkov/ngx-gallery';
 import { FilterPipe } from './pipes/filter.pipe';
 import { SortPipe } from './pipes/sort.pipe';
 import { HttpErrorIntercepterService } from './services/httperror-intercepter.service';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    PropertyCardComponent,
-    PropertyListComponent,
-    NavBarComponent,
-    AddPropertyComponent,
-    PropertyDetailComponent,
-    UserLoginComponent,
-    UserRegisterComponent,
-    FilterPipe,
-    SortPipe,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    FormsModule,
-    HttpClientModule,
-    ReactiveFormsModule,
-    BrowserAnimationsModule,
-    BsDropdownModule.forRoot(),
-    TabsModule.forRoot(),
-    ButtonsModule.forRoot(),
-    BsDatepickerModule.forRoot(),
-    NgxGalleryModule,
-  ],
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: HttpErrorIntercepterService,
-      multi: true
-    },
-    HousingService,
-    AlertyfyService,
-    AuthServiceService,
-    PropertyDetailResolverService
-  ],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        PropertyCardComponent,
+        PropertyListComponent,
+        NavBarComponent,
+        AddPropertyComponent,
+        PropertyDetailComponent,
+        UserLoginComponent,
+        UserRegisterComponent,
+        FilterPipe,
+        SortPipe,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        FormsModule,
+        ReactiveFormsModule,
+        BrowserAnimationsModule,
+        BsDropdownModule,
+        TabsModule,
+        ButtonsModule,
+        BsDatepickerModule], providers: [
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: HttpErrorIntercepterService,
+            multi: true
+        },
+        HousingService,
+        AlertyfyService,
+        AuthServiceService,
+        PropertyDetailResolverService,
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
+    ] })
 export class AppModule { }

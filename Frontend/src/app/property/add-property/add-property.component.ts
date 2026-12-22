@@ -1,5 +1,5 @@
 import { Property } from './../../model/property';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormBuilder, Validators, UntypedFormControl } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TabsetComponent } from 'ngx-bootstrap/tabs';
@@ -9,9 +9,11 @@ import { IKeyValuePair } from '../../model/iKeyValuePair';
 import { IPropertyBase } from '../../model/iPropertyBase';
 
 @Component({
-  selector: 'app-add-property',
-  templateUrl: './add-property.component.html',
-  styleUrls: ['./add-property.component.css']
+    selector: 'app-add-property',
+    templateUrl: './add-property.component.html',
+    styleUrls: ['./add-property.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class AddPropertyComponent implements OnInit {
   @ViewChild('formTabs') formTabs!: TabsetComponent;

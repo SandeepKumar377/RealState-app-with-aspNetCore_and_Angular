@@ -1,13 +1,13 @@
 import { Property } from './../../model/property';
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Resolve, Router, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import { catchError, Observable } from 'rxjs';
 import { HousingService } from '../../services/housing.service';
 
 @Injectable({
   providedIn: 'root'
 })
-export class PropertyDetailResolverService implements Resolve<Property> {
+export class PropertyDetailResolverService  {
 
   constructor(private router: Router, private housingService: HousingService) { }
 

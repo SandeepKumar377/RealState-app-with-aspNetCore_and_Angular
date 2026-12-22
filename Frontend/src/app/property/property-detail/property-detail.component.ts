@@ -1,20 +1,26 @@
 import { Property } from './../../model/property';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NgxGalleryAnimation, NgxGalleryImage, NgxGalleryOptions } from '@kolkov/ngx-gallery';
 import { HousingService } from '../../services/housing.service';
 
 @Component({
-  selector: 'app-property-detail',
-  templateUrl: './property-detail.component.html',
-  styleUrls: ['./property-detail.component.css']
+    selector: 'app-property-detail',
+    templateUrl: './property-detail.component.html',
+    styleUrls: ['./property-detail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class PropertyDetailComponent implements OnInit {
 
   public propertyId!: number;
   property = new Property();
-  galleryOptions!: NgxGalleryOptions[];
-  galleryImages!: NgxGalleryImage[];
+  readonly galleryImages = [
+    'assets/Images/HomeLibrary1.jpg',
+    'assets/Images/HomeLibrary2.jpg',
+    'assets/Images/HomeLibrary3.jpg',
+    'assets/Images/HomeLibrary4.jpg'
+  ];
+  selectedGalleryImage = this.galleryImages[0];
 
   constructor(
     private route: ActivatedRoute,
@@ -34,37 +40,9 @@ export class PropertyDetailComponent implements OnInit {
 
     this.property.age = this.housingService.getPropertyAge(this.property.estPossessionOn!);
 
-    this.galleryOptions = [
-      {
-        width: '100%',
-        height: '480px',
-        thumbnailsColumns: 4,
-        imageAnimation: NgxGalleryAnimation.Slide
-      }
-    ];
+  }
 
-    this.galleryImages = [
-      {
-        small: 'assets/Images/HomeLibrary1.jpg',
-        medium: 'assets/Images/HomeLibrary1.jpg',
-        big: 'assets/Images/HomeLibrary1.jpg'
-      },
-      {
-        small: 'assets/Images/HomeLibrary2.jpg',
-        medium: 'assets/Images/HomeLibrary2.jpg',
-        big: 'assets/Images/HomeLibrary2.jg'
-      },
-      {
-        small: 'assets/Images/HomeLibrary3.jpg',
-        medium: 'assets/Images/HomeLibrary3.jpg',
-        big: 'assets/Images/HomeLibrary3.jpg'
-      },
-      {
-        small: 'assets/Images/HomeLibrary4.jpg',
-        medium: 'assets/Images/HomeLibrary4.jpg',
-        big: 'assets/Images/HomeLibrary4.jpg'
-      },
-    ];
-
+  selectGalleryImage(image: string): void {
+    this.selectedGalleryImage = image;
   }
 }
